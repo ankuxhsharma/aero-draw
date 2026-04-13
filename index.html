@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Air Canvas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div id="intro" class="overlay">
+    <div class="intro-card">
+      <div class="logo">A</div>
+      <h1>How to Play</h1>
+
+      <div class="guide-grid">
+        <div class="guide-item">
+          <div class="guide-ico">☝️</div>
+          <div>
+            <div class="guide-title">Draw</div>
+            <div class="guide-sub">Index finger up</div>
+          </div>
+        </div>
+
+        <div class="guide-item">
+          <div class="guide-ico">✋</div>
+          <div>
+            <div class="guide-title">Erase</div>
+            <div class="guide-sub">Open palm to erase</div>
+          </div>
+        </div>
+
+        <div class="guide-item">
+          <div class="guide-ico">🤏</div>
+          <div>
+            <div class="guide-title">Move</div>
+            <div class="guide-sub">Pinch to move canvas</div>
+          </div>
+        </div>
+
+        <div class="guide-item">
+          <div class="guide-ico">✊</div>
+          <div>
+            <div class="guide-title">Idle</div>
+            <div class="guide-sub">Close fist to pause</div>
+          </div>
+        </div>
+      </div>
+
+      <button id="startBtn" type="button">Let's Go!</button>
+    </div>
+  </div>
+
+  <video id="video" autoplay playsinline muted></video>
+  <canvas id="drawCanvas"></canvas>
+  <canvas id="overlayCanvas"></canvas>
+
+  <div id="cameraBadge" class="pill pill-left">Camera ON</div>
+  <div id="statusPill" class="pill pill-center">✋ READY</div>
+  <div id="credit" class="pill pill-bottom-left">
+    built by devxankush
+    <a href="https://instagram.com/devxankush" target="_blank" rel="noopener noreferrer" class="insta-link"
+      title="Follow on Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" class="insta-icon">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+    </a>
+  </div>
+
+  <button id="toolbarToggle" title="Toggle toolbar">🎨</button>
+  <aside id="toolbar" class="glass-panel">
+    <div class="panel-title">COLORS</div>
+    <div class="swatch-grid" id="swatchGrid">
+      <button class="swatch active" data-color="#55e7ff" style="--c: #55e7ff" aria-label="Cyan"></button>
+      <button class="swatch" data-color="#ff4fd8" style="--c: #ff4fd8" aria-label="Pink"></button>
+      <button class="swatch" data-color="#57ff4d" style="--c: #57ff4d" aria-label="Green"></button>
+      <button class="swatch" data-color="#5c7cff" style="--c: #5c7cff" aria-label="Blue"></button>
+      <button class="swatch" data-color="#ff5a7a" style="--c: #ff5a7a" aria-label="Rose"></button>
+      <button class="swatch" data-color="#ffd84d" style="--c: #ffd84d" aria-label="Yellow"></button>
+      <button class="swatch" data-color="#b94dff" style="--c: #b94dff" aria-label="Purple"></button>
+      <button class="swatch" data-color="#ffffff" style="--c: #ffffff" aria-label="White"></button>
+    </div>
+
+    <div class="control-block">
+      <div class="control-label">THICKNESS</div>
+      <input id="thickness" type="range" min="1" max="10" value="3" />
+      <div class="value-row">
+        <span>1px</span><span id="thicknessValue">3px</span><span>10px</span>
+      </div>
+    </div>
+
+    <div class="control-block">
+      <div class="control-label">GLOW</div>
+      <input id="glow" type="range" min="0" max="60" value="30" />
+      <div class="value-row">
+        <span>0%</span><span id="glowValue">50%</span><span>100%</span>
+      </div>
+    </div>
+
+    <div class="action-stack">
+      <button class="icon-btn" id="undoBtn" title="Undo">↶</button>
+      <button class="icon-btn" id="clearBtn" title="Clear">⌫</button>
+      <button class="icon-btn" id="moveBtn" title="Reset Move">◎</button>
+      <button class="icon-btn" id="saveBtn" title="Save">⭳</button>
+    </div>
+  </aside>
+
+  <div id="loading" class="loading-badge">INITIALIZING HAND TRACKING…</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="script.js"></script>
+  <script>
+    const toolbarToggle = document.getElementById("toolbarToggle");
+    const toolbar = document.getElementById("toolbar");
+
+    // Start collapsed so full screen is immediately available for drawing
+    toolbar.classList.add("collapsed");
+    toolbarToggle.textContent = "🎨";
+
+    toolbarToggle.addEventListener("click", () => {
+      const collapsed = toolbar.classList.toggle("collapsed");
+      toolbarToggle.textContent = collapsed ? "🎨" : "✕";
+    });
+  </script>
+</body>
+
+</html>
